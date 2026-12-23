@@ -1,0 +1,6 @@
+{
+  "name": "Cabinet Dentaire L'espoir",
+  "description": "Cabinet dentaire premium du Dr. Ben Arabia à Frenda, Tiaret, Algérie. Prise de rendez-vous en ligne, galerie avant/après et gestion complète de clinique.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

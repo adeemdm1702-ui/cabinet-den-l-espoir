@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #141512;
+  --color-charcoal: #1B1D18;
+  --color-charcoal-soft: #262922;
+  --color-olive: #2F3428;
+  --color-olive-deep: #22261D;
+  --color-olive-muted: #5A604F;
+  --color-ivory: #F6F2EA;
+  --color-ivory-pure: #FCF9F4;
+  --color-linen: #EBE2D3;
+  --color-beige: #D9CBB5;
+  --color-gold: #C9AD7E;
+  --color-gold-bright: #E2CB9E;
+  --color-gold-dark: #9B7B45;
+  --color-ink: #1C1D1A;
+  --color-ink-muted: #5D5C54;
+
+  --font-serif-ar: "Amiri", Georgia, serif;
+  --font-sans-ar: "Cairo", system-ui, sans-serif;
+  --font-serif-fr: "Cormorant Garamond", Georgia, serif;
+  --font-sans-fr: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono-data: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans-ar);
+    background-color: var(--color-obsidian);
+    color: var(--color-ivory);
+  }
+
+  html[dir="ltr"] {
+    font-family: var(--font-sans-fr);
+  }
+
+  .font-display {
+    font-family: var(--font-serif-ar);
+  }
+
+  html[dir="ltr"] .font-display {
+    font-family: var(--font-serif-fr);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono-data);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Luxury surface textures & champagne accents */
+.luxury-mesh {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 18% 12%, rgba(201, 173, 126, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 55% at 85% 82%, rgba(79, 92, 62, 0.28), transparent 62%),
+    linear-gradient(160deg, #161813 0%, #1F221A 48%, #141512 100%);
+}
+
+.luxury-ivory-band {
+  background-image:
+    radial-gradient(ellipse 70% 60% at 85% 15%, rgba(201, 173, 126, 0.22), transparent 60%),
+    radial-gradient(ellipse 60% 55% at 10% 90%, rgba(47, 52, 40, 0.08), transparent 60%),
+    linear-gradient(165deg, #F4ECE0 0%, #E6DAC6 52%, #DDD0BA 100%);
+}
+
+.glass-dark {
+  background: rgba(29, 32, 25, 0.68);
+  border: 1px solid rgba(201, 173, 126, 0.24);
+  backdrop-filter: blur(14px);
+}
+
+.glass-card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.glass-card-3d:hover {
+  border-color: rgba(226, 203, 158, 0.52);
+  box-shadow: 0 24px 55px -20px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(201, 173, 126, 0.2);
+}
+
+@keyframes goldShimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.text-gold-gradient {
+  background: linear-gradient(110deg, #C9AD7E 0%, #F1DFB6 45%, #B89358 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 9s linear infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #181A15;
+}
+::-webkit-scrollbar-thumb {
+  background: #4A4F3E;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #C9AD7E;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
